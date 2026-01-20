@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Shield | Precision Tactical Techwear</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        h1, h2, h3, .font-heading { font-family: 'Space Grotesk', sans-serif; }
+        .glass-nav { background: rgba(255, 255, 255, 0.7); backdrop-filter: saturate(180%) blur(20px); }
+        .hero-mask { background: linear-gradient(to bottom, rgba(15, 23, 42, 0.4) 0%, rgba(15, 23, 42, 1) 100%); }
+        .blueprint-bg { background-image: radial-gradient(rgba(249, 115, 22, 0.1) 1px, transparent 1px); background-size: 24px 24px; }
+        .soft-shadow { box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.1); }
+        .text-balanced { text-wrap: balance; }
+        
+        /* Carousel Specific Styles */
+        .hero-slide { opacity: 0; transition: opacity 1.5s ease-in-out; }
+        .hero-slide.active { opacity: 1; }
+        @keyframes slow-zoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+        .animate-slow-zoom { animation: slow-zoom 10s infinite alternate ease-in-out; }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 30s linear infinite;
+        }
+        .modal-active {
+            opacity: 1 !important;
+            transform: scale(1) !important;
+            transition: all 0.3s ease-out;
+        }
+        
+        /* Responsive improvements */
+        @media (max-width: 768px) {
+            .hero-mask { background: linear-gradient(to bottom, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.9) 100%); }
+            .marquee-text { font-size: 10px; }
+        }
+        
+        @media (max-width: 640px) {
+            .marquee-text { font-size: 8px; }
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 selection:bg-orange-500 selection:text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-[100] transition-all duration-500 py-4 md:py-8">
+        <div class="max-w-[1400px] mx-auto px-4 md:px-6 lg:px-8 flex justify-between items-center">
+            <div class="flex items-center gap-4 md:gap-8 lg:gap-12">
+                <div class="text-xl md:text-2xl font-black tracking-tighter text-slate-950 uppercase flex items-center gap-1">
+                    Urban<span class="text-orange-600">Shield</span>
+                    <span class="w-1.5 h-1.5 bg-orange-600 rounded-full animate-pulse ml-0.5"></span>
+                </div>
+                
+                <div class="hidden lg:flex items-center gap-8 lg:gap-10 text-[10px] font-bold uppercase tracking-[0.3em] text-slate-500">
+                    <a href="#collection" class="hover:text-slate-950 transition-colors">Catalog</a>
+                    <a href="#featured" class="hover:text-slate-950 transition-colors">Performance</a>
+                    <a href="#about" class="hover:text-slate-950 transition-colors">Technology</a>
+                    <a href="#contact" class="hover:text-slate-950 transition-colors">Support</a>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 md:gap-8">
+                <div class="hidden md:flex items-center gap-4 md:gap-6 border-r border-slate-200 pr-4 md:pr-8">
+                    <button class="text-slate-400 hover:text-slate-950 transition-colors"></button>
+                    <!-- <button class="text-slate-400 hover:text-slate-950 transition-colors relative">
+                        <span class="absolute -top-1 -right-1 w-2 h-2 bg-orange-600 rounded-full"></span>
+                    </button> -->
+                </div>
+                <a href="https://wa.me/9779827051694" target="_blank" class="bg-slate-950 text-white px-4 md:px-6 lg:px-8 py-2 md:py-3 rounded-full text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em] hover:bg-orange-600 transition-all shadow-lg md:shadow-xl shadow-slate-200 whitespace-nowrap">
+                    Consult Expert
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-[90vh] md:h-[100vh] min-h-[600px] md:min-h-[800px] flex items-center bg-slate-950 overflow-hidden">
+        <!-- Image Carousel -->
+        <div id="hero-carousel" class="absolute inset-0">
+            <!-- Slide 1 -->
+            <div class="hero-slide active absolute inset-0">
+                <img src="https://pantproject.com/cdn/shop/articles/grey-trousers-for-men_58cfa194-7fbc-4d73-bcf8-cea62d0e9268.png?v=1764737141" alt="Techwear Model 1" class="w-full h-full object-cover animate-slow-zoom">
+            </div>
+            <!-- Slide 2 -->
+            <div class="hero-slide absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&q=80&w=2000" alt="Techwear Model 2" class="w-full h-full object-cover animate-slow-zoom">
+            </div>
+            <!-- Slide 3 -->
+            <div class="hero-slide absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&q=80&w=2000" alt="Techwear Model 3" class="w-full h-full object-cover animate-slow-zoom">
+            </div>
+            
+            <!-- Overlays -->
+            <div class="absolute inset-0 bg-slate-950/40"></div>
+            <div class="absolute inset-0 hero-mask"></div>
+        </div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-[1400px] mx-auto px-4 md:px-6 lg:px-8 w-full">
+            <div class="max-w-3xl space-y-6 md:space-y-12">
+                <div class="inline-flex items-center gap-2 md:gap-4 bg-white/5 backdrop-blur-md border border-white/10 px-3 md:px-5 py-1.5 md:py-2 rounded-full text-white/70 text-[8px] md:text-[10px] font-bold uppercase tracking-[0.3em] md:tracking-[0.4em]">
+                    <span class="w-1 h-1 bg-orange-500 rounded-full"></span>
+                    Systems Update 2.0.26
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-[10rem] font-black text-white leading-[0.9] md:leading-[0.85] tracking-tight">
+                    BUILT FOR <br><span class="text-transparent border-b-2 md:border-b-4 border-orange-600 pb-1 md:pb-2" style="-webkit-text-stroke: 1px white;">THE DARK.</span>
+                </h1>
+                
+                <div class="flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-10">
+                    <p class="text-sm md:text-lg text-slate-400 font-medium max-w-xs md:max-w-sm leading-relaxed text-balanced">
+                        Engineered tactical apparel for high-performance urban mobility. Precision-grade fabrics designed for the modern operative.
+                    </p>
+                    <div class="h-8 md:h-12 w-px bg-white/10 hidden md:block"></div>
+                    <div class="flex flex-col gap-2">
+                        <span class="text-[8px] md:text-[10px] font-black uppercase tracking-[0.4em] md:tracking-[0.5em] text-orange-500">Available Now</span>
+                        <div class="flex gap-3 md:gap-4">
+                            <a href="#featured" class="bg-white text-slate-950 px-6 md:px-8 lg:px-10 py-3 md:py-4 lg:py-5 rounded-full font-black uppercase tracking-widest text-xs md:text-sm hover:bg-orange-600 hover:text-white transition-all">
+                                Discover Series
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carousel Controls -->
+        <div class="absolute left-4 md:left-8 bottom-8 md:bottom-12 z-20 flex gap-3 md:gap-4">
+            <button onclick="prevHeroSlide()" class="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-slate-950 transition-all">
+                <i data-lucide="arrow-left" class="w-4 h-4 md:w-5 md:h-5"></i>
+            </button>
+            <button onclick="nextHeroSlide()" class="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-slate-950 transition-all">
+                <i data-lucide="arrow-right" class="w-4 h-4 md:w-5 md:h-5"></i>
+            </button>
+        </div>
+
+        <!-- Carousel Indicators -->
+        <div class="absolute left-1/2 -translate-x-1/2 bottom-8 md:bottom-12 z-20 flex gap-2 md:gap-3">
+            <span class="hero-dot w-6 md:w-8 h-1 bg-orange-600 rounded-full transition-all"></span>
+            <span class="hero-dot w-6 md:w-8 h-1 bg-white/20 rounded-full transition-all"></span>
+            <span class="hero-dot w-6 md:w-8 h-1 bg-white/20 rounded-full transition-all"></span>
+        </div>
+
+        <div class="absolute right-4 md:right-8 bottom-8 md:bottom-12 flex flex-col items-end gap-4 md:gap-6 text-white/20">
+            <div class="text-[8px] md:text-[10px] font-black uppercase tracking-[0.4em] md:tracking-[0.5em] rotate-90 origin-right translate-y-16 md:translate-y-20">Scroll</div>
+            <div class="w-px h-24 md:h-32 bg-white/10"></div>
+        </div>
+    </section>
+
+    <!-- Specs Banner -->
+<div class="bg-slate-950 py-6 md:py-10 border-y border-white/5 overflow-hidden whitespace-nowrap">
+    <div class="animate-marquee">
+        <div class="flex items-center gap-6 md:gap-10 px-6 md:px-10">
+            <span class="text-white font-black text-xs uppercase tracking-[0.3em] md:tracking-[0.5em] opacity-40 whitespace-nowrap marquee-text">Thermal Regulation</span>
+            <i data-lucide="plus" class="w-2 h-2 md:w-3 md:h-3 text-orange-600"></i>
+            <span class="text-white font-black text-xs uppercase tracking-[0.3em] md:tracking-[0.5em] opacity-40 whitespace-nowrap marquee-text">Water Repellent</span>
+            <i data-lucide="plus" class="w-2 h-2 md:w-3 md:h-3 text-orange-600"></i>
+            <span class="text-white font-black text-xs uppercase tracking-[0.3em] md:tracking-[0.5em] opacity-40 whitespace-nowrap marquee-text">Stealth Aesthetics</span>
+            <i data-lucide="plus" class="w-2 h-2 md:w-3 md:h-3 text-orange-600"></i>
+        </div>
+        <div class="flex items-center gap-6 md:gap-10 px-6 md:px-10">
+            <span class="text-white font-black text-xs uppercase tracking-[0.3em] md:tracking-[0.5em] opacity-40 whitespace-nowrap marquee-text">Thermal Regulation</span>
+            <i data-lucide="plus" class="w-2 h-2 md:w-3 md:h-3 text-orange-600"></i>
+            <span class="text-white font-black text-xs uppercase tracking-[0.3em] md:tracking-[0.5em] opacity-40 whitespace-nowrap marquee-text">Water Repellent</span>
+            <i data-lucide="plus" class="w-2 h-2 md:w-3 md:h-3 text-orange-600"></i>
+            <span class="text-white font-black text-xs uppercase tracking-[0.3em] md:tracking-[0.5em] opacity-40 whitespace-nowrap marquee-text">Stealth Aesthetics</span>
+            <i data-lucide="plus" class="w-2 h-2 md:w-3 md:h-3 text-orange-600"></i>
+        </div>
+        <!-- Repeat the above div 10 more times (total 12) -->
+    </div>
+</div>
+
+    <!-- Category Grid -->
+    <section id="collection" class="py-16 md:py-24 lg:py-32 bg-white">
+        <div class="max-w-[1400px] mx-auto px-4 md:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 md:mb-20 gap-6 md:gap-8">
+                <div class="space-y-3 md:space-y-4">
+                    <span class="text-orange-600 font-black text-[8px] md:text-[10px] uppercase tracking-[0.4em] md:tracking-[0.5em]">The Catalog</span>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-slate-950 tracking-tighter">ENVIRONMENTAL RESPONSE.</h2>
+                </div>
+                <div class="max-w-xs">
+                    <p class="text-sm md:text-base text-slate-500 font-medium leading-relaxed">
+                        Curated systems designed to integrate with your existing wardrobe for maximum functional utility.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10">
+                <!-- Item 1 -->
+                <div class="group relative overflow-hidden rounded-[1.5rem] md:rounded-[2rem] lg:rounded-[2.5rem] soft-shadow">
+                    <div class="aspect-[3/4] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    </div>
+                    <div class="absolute inset-0 bg-slate-950/20 group-hover:bg-slate-950/40 transition-all duration-500"></div>
+                    <div class="absolute bottom-0 w-full p-6 md:p-8 lg:p-10 bg-gradient-to-t from-slate-950 to-transparent translate-y-4 group-hover:translate-y-0 transition-all">
+                        <span class="text-orange-500 text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-1 md:mb-2 block">01 / Outer Layers</span>
+                        <h3 class="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-4 md:mb-6">Thermal Systems</h3>
+                        <button class="w-10 h-10 md:w-12 md:h-12 bg-white rounded-full flex items-center justify-center hover:bg-orange-600 hover:text-white transition-all">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 md:w-5 md:h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="group relative overflow-hidden rounded-[1.5rem] md:rounded-[2rem] lg:rounded-[2.5rem] soft-shadow md:translate-y-8 lg:translate-y-12">
+                    <div class="aspect-[3/4] overflow-hidden">
+                        <img src="https://img.drz.lazcdn.com/g/kf/Sfd490dffe1af477c8dc4617f53d6cde0B.jpg_2200x2200q80.jpg_.webp" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    </div>
+                    <div class="absolute inset-0 bg-slate-950/20 group-hover:bg-slate-950/40 transition-all duration-500"></div>
+                    <div class="absolute bottom-0 w-full p-6 md:p-8 lg:p-10 bg-gradient-to-t from-slate-950 to-transparent translate-y-4 group-hover:translate-y-0 transition-all">
+                        <span class="text-orange-500 text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-1 md:mb-2 block">02 / Headgear</span>
+                        <h3 class="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-4 md:mb-6">Face Protection</h3>
+                        <button class="w-10 h-10 md:w-12 md:h-12 bg-white rounded-full flex items-center justify-center hover:bg-orange-600 hover:text-white transition-all">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 md:w-5 md:h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="group relative overflow-hidden rounded-[1.5rem] md:rounded-[2rem] lg:rounded-[2.5rem] soft-shadow">
+                    <div class="aspect-[3/4] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    </div>
+                    <div class="absolute inset-0 bg-slate-950/20 group-hover:bg-slate-950/40 transition-all duration-500"></div>
+                    <div class="absolute bottom-0 w-full p-6 md:p-8 lg:p-10 bg-gradient-to-t from-slate-950 to-transparent translate-y-4 group-hover:translate-y-0 transition-all">
+                        <span class="text-orange-500 text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-1 md:mb-2 block">03 / Utility</span>
+                        <h3 class="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-4 md:mb-6">Operative Packs</h3>
+                        <button class="w-10 h-10 md:w-12 md:h-12 bg-white rounded-full flex items-center justify-center hover:bg-orange-600 hover:text-white transition-all">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 md:w-5 md:h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance/Featured Section -->
+    <section id="featured" class="py-20 md:py-32 lg:py-40 bg-slate-50 blueprint-bg">
+        <div class="max-w-[1400px] mx-auto px-4 md:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-12 md:gap-16 lg:gap-24">
+                
+                <!-- Technical Visualization -->
+                <div class="lg:w-[55%] relative">
+                    <div class="bg-white p-4 md:p-6 rounded-[1.5rem] md:rounded-[2rem] lg:rounded-[3rem] soft-shadow relative z-10">
+                        <div class="aspect-square rounded-[1rem] md:rounded-[1.5rem] lg:rounded-[2rem] overflow-hidden bg-slate-100 relative group">
+                            <img id="mainProdImg" src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-1000">
+                            
+                            <!-- Tactical Overlays -->
+                            <div class="absolute top-4 md:top-6 lg:top-10 left-4 md:left-6 lg:left-10 p-2 md:p-3 lg:p-4 border border-orange-500/30 backdrop-blur rounded-lg md:rounded-xl text-orange-600">
+                                <span class="text-[6px] md:text-[7px] lg:text-[8px] font-black block mb-1">SENSOR: THERMAL</span>
+                                <div class="w-12 md:w-16 lg:w-20 h-1 bg-orange-500/20 rounded">
+                                    <div class="w-[85%] h-full bg-orange-600"></div>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-4 md:bottom-6 lg:bottom-10 right-4 md:right-6 lg:right-10 p-2 md:p-3 lg:p-4 border border-white/20 backdrop-blur rounded-lg md:rounded-xl text-white">
+                                <span class="text-[6px] md:text-[7px] lg:text-[8px] font-black block mb-1">STRETCH RATIO</span>
+                                <span class="text-base md:text-lg lg:text-xl font-bold">1:2.4</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3 md:gap-4 mt-6 md:mt-8">
+                        <button onclick="changeImg('data:image/jpeg;base64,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')" class="bg-white p-1.5 md:p-2 rounded-xl md:rounded-2xl soft-shadow hover:ring-2 ring-orange-500 transition-all">
+                            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQA3gMBIgACEQEDEQH/xAAcAAACAwEBAQEAAAAAAAAAAAAFBgMEBwIAAQj/xABDEAACAQMDAgMFBQUGBAYDAAABAgMABBEFEiEGMRNBUSIyYXGBBxRCkbEVI6HB0RYzNFJi4UNz8PEkNXKSosIXJYL/xAAZAQADAQEBAAAAAAAAAAAAAAACAwQBAAX/xAAlEQADAAICAgICAgMAAAAAAAAAAQIDERIhMVEEQSIyExQjM0L/2gAMAwEAAhEDEQA/AMeijq5FCCK5iSrsSjFAxqPkdsMirUNvhq6jXkVet49x4xS2Mkns7cDvRyyiUEcVTs4u3HejdlCCQAOfSpshTAUssIBgV9VIr2+MW9mIHIz2q1aKAoGAM+tT2FittK8kYy7GoaZT9EhsxaWJW3jGQCdvrUnTlsNRjAZQshJ3LjtVyOORztKnJ7UVsoUtIgyIAxpcpN/l4BvI1PXkoan07LFslhfeoPtIB3oTd9HLdETRKYZO/finY3MkiYCH5gVDNJIqbvDP6VVWKN7jeiac2TWmZ3qX2fteMGvNQ24/yJQubojTrGGSa3nuGnQe8T3+lO2p600QbbGox3qnpsg1WwuZSJPMYZdv5VLbyp/iyqNa3SMP10v4niTwg84B9ais9L+9WhnbKr+HApwvLCWWQxpbFgTjLdqPxaTHBopjVFBVeeKur5HCUl5ELFyp7MiisI5LoRM7M3mB5VxcW4sr3Z4IfA4z50+9MdOm61pygB3HJ+Fd9edMSWus2IhQkSnaSO3arIvkyOp0Z5qDyMiTeCkJB/BUUr3BsQ7TNsY+7Tj1hoDabou4rzxSlJG40rBHutzVLQjZV08tJd28RJKmReM/Gn4WQS8kLHsoOKQtK/8AM7X/AJq/rWjX0Fwb2Z4nyoQA5qfN5RRh8NktpfWP3d1L+G5UgB+AfrXzTNDhv7ZLiQwxu5OVU5oh0tpouIbcy+FJG8m3bImdufOtHh0vQ7FcH22HkBgH8qZhcY22Dl52tGUax008Phm1t3nLOB+7GcfE0vXOjXr6uLL7k8UkhOzxOFP17VuF7eQKCtnaRoCO+0E/nVK/RHiYlQfZBHwp6yLI+hDh40IfTP2eanbarHf3F7aqg4KKGY4Px4o3/wDiu1upZJ5dXvn3sTtgKIFP8ac4YoZ4I/GXcuAceXailrHDDHthQKvfAruE72Y7prR+Y7WGWZwsMbO3+VRzTBYdM6tdY224QHzdsVP0hBJDDdyKgMuAFz5U3iDVILUStIADjC9qjp5KeoRXKxpbtg2x6EmIBvL1EHciMfzpgseltIiYCR3mcDjL0P1ee7sIo8XOWYDPn+tc9LXk8+r7J5XkGwkZP8qlzY80y6p6KMd4m9SijdxraXsqRp7AcgAU2WugSR6dBeTtt3kHA8gaH9PaeNW6ouIZBmNHZm+VamtpG8awsoMaY4Pwooh5JBu1FAyLRrePTUbwsvgE571HIqwXKBIhgCmIjC4HYUvWcsd/PMytlVk2j6Ud4F9Coyt72UdXvGttRtUBADDmmCxUSxIzAH50odSbRqaZPujim3RGLWURz+GlRjSyoPJW8fQSVQBxVa/2LbSM54C1aFQ3hRYHMgyoHIq+kuJJL/JGaavLE0blSzM3ugVa6Qlf9j3BleVmych0xj4VBrV5YQW7XKkbvwqB2Hyrnpi6Mmk3DyTNI5ySGTGK8LNuZ2exK30Lv9oYILwxyodgYgtimPSGi6hWe2010ZgmWLHhAe2f+vKst1CZTcznf2c/rTn9ism7UtYKe6YogSPXL1V/XmtUxDzUtpDho3Q76Yxll1Q72OcQxAfTJND/ALTpI7HQBdxyYmgYGNn/ABEeX15pznmjiGJG58gO9KPWenN1RoV9psUSeMV32xbykXkc9hnt9apVyqSJuFNNsz7qTWYtf0aznhOV/wCMh7jFIOuM8bYj/upF5FHNM0fUNJuruPVLW4tcR8RzLgMfgex+lB9Ukjm0uJ/+IGIPwq/ackrWmDdK/wDM7X/mr+tbNBZXN5NJDbrGS0Rcl22gAD1rK59Hn0i+06WUgpOVdSvzGa2HRIUu5JJCriNUWMB1IDEj+WRSKW6Q2K1LB/T1vqtpJYRSQBYTJzzyCDyGHl3FOzws8hx2rrp3R4Ll31NpjLuJEShshD+I57t6egx65ovdtBYrmUqXIyqDkn/auqfRyr2ArqOO1i3zNg91B8zQjUbkJb+JcyxwggAcjg+QHqfgPj3qTWb+73h4UiaUr/eSsAkIJ9AS3b0745pfsbd9RdbiSeZhL7EM5QF5z7JLKuMbdwOFI2juBkCilcTKfIatN1FbmJVFxHCypysqFTxxnnFFbTxLpGa31AShThjCUIB9O9Q6Z0ZbRW6rdHapHtRqeW+Lse5+VWYo7HRFaC2G1CckCNVx6e7geVOV+xTx+jLujQpNwXOBx3p0nkgaOOAzxnnJ57Ck7py0NvBdm7iYRnHK80dk0zSGsxJGXRH96UsR+VZgTSZubTaKmry2l5qTQwzqVhTLEHiqHSkkUvVT+CytGsTDNSSx6PC8zW8Mgt0jwXwfbqr0jdRydViOC3MUIgJGVwTU3zFvHRR8bSpGg/ZwsK3msXDMobxypyfKmzU9XisbeO5dgsbOFy3nmvz5f9Q3VprN7BZ+Jv8AHI2q2NxzT/qN9f61pEJuk8H7ugeQZ4yKRNOcaQdyqts0NtdsWtJpVk/ulJPHwpQ6NvJPut3JhsGVmTPpR+2s7S40LdsHhyQeXoRSeb1dM0crDneVOABzmqI252xNJJ6RHquobrpmkbL5p+6ckeXTrdlIxsFYrd3MwRJrhWR+/tcVq/Sk7T6HaNFIAWjXmp8jSuWOSblob6rahPBDayNOy7AOea9GAkOZpDkDkk0N1ie3gsJWlZDH57vOqqfQiV2IfUk2lxRySAr94PIUc5Pyr3TzBtHlbxmkdlyw24A+FCdTj0ZJJLrxlEjrnLN2o90WiahE0JnEsOMttGOPSvL+Tj3KSPSw3rbZlGn9Oax1DqlxHpds0iiZg0rcRpye7f05rYui+j06U01kE7T3cxDTuowufIKPQU2QQQWsCwWsKRRKMBEXAFcyZI9mm1T46Jl29lI20f8AqPqCeT8z51PGqogCqAK6xUcjY7dqWloZsh1K0tdQtXtr6JJYXGCrD9PMfMVl3U32aWLQSDQbkoxyfAmctz6Bu/0NaDf36xcMaDjcYzv9otK7H6Hj9KbOWp8GPGn5FXT+lZdX1bQ7EziSC1Ba4dSMooHYfEnim3Wg2lXV6JpRFYQLu3k+2owMfE9j8c475rvoSGCHVNVusFAuC7HtyT+Xu0H6y1Qa1rtvYISIoGF1dhdvCoCUU/Mgk5I7CropudsktarSO9O6vg0yH7vbu0KJ3txEBh2JLZ44Ix27DNRXXWFmSzSyFiOSzMOfrnaRyOxPvfClaPS7/UPvE9rbyS7mZ9wT2FZueSBgd+9EbXpbTtPKRMDLczDksd7EovIGPaA3MM9vIHsaIEhvNTuNduobWxtGuI3kyyY2+KORggYBByc8fiNap0vokunQi81MpJqMiAHb7sK/5EHkP+vKuulembDQreN4VMlw0Y3SuORx2A8qJahceFHweazZp085dz4ZHs+VCNet1ZI2HvZ2n44J/rXtOusuzyZwz4FXNUgeexj8M4bxSc/Dmh+jfDMza4XS5idMl8SC4HMb+1tPwpn0PV7q9uEtWsYFVF3MzdgKE6VPpN1EElTY6n0q/rF1YaTYPNA5LvhePjVmiVs4e4J1Myi3hubctgxKOfpViK30L9om/W1mhceyQoYAA/DtXPQkFhPfNIsm47MgE9qfJrS3W2l90cEk4pdJPphTTXgzs9NdKXOvSTLbTw8qfvBLBN+M9zxReLRbeWKaCC93I5wXJB4oLYWuu6kb2OzvrRraSUldyElRntwaj1LReo9OjM//AIWSOP2m27lJpeTEmtaGRkafkbodc0vTENpc3sRaBNpyw8hQ1uo+ldRuUlR4ppl7KoJx+VDOltatNTsY3dIi6owcE9mzg0DvdPSS9kexUKMZYqamWO62k9IodTPbGq5utM1Kyu7m008SLBkHdEBkjvXzR2Z+n7YQSNalgMbfw180mztbLpidbaQyF1ZpMnJ3Y5oJb9RaXZaUtveTqjx8YPevNyQ4y7XZdGqx6GSQ3cckH3rVWngQ5dGwM/lQvqR9M1praKC6eJN+JCrYyPSkhtftZb4vax3cwJ52RsRVq3vL1rgvDo1wI8cFgB+tWVnfoQsCX2W+oul4W1C1isbjeo5Yn2iKd+j7V7SOVXdWPABC4pKtJ9fWRpbbTYlVu3iSdqbOlbjUTbeJqixRzGdlCxnI27f1qerqr39DeKmdIbiahkcZCg5PcgelRvLxjNVw+DnBz5tRbFpE8sqocMyr8zVK9uoo0A8WPLdvazUpYNuA98Dj40G1RgzxRlkUg590d/8AasZqQC127kN8sSMpbAyM9vU/Lnv2q/anfvA/zyj6ZpM1zUJILxZhKkrRyr7WDjDMARg08Wq7TGPVWb8ya3XQRYstlppups3s+JOqtuIUYIyeW47EmkHRVkmtL/V5jie+8RkB3EhC+0e6V/1eVPeqWpubJrXxWjS5fDMi5IGAp/g1LV08drG1tYjMEcaxqGuI1xjJ81Pnnzr0cX6Ihyfuxn0oLZ9HxodoWWX8TqoP1b5UIvfZuoXmbCxRsN0pVdzcZwcKCfz7UZmlSDp7S4mdQrDccZwePXj1PpQF0Yzs6bSVXa7JyATneTg8cgfipn0AaTaSZs7dvWJTz8hQa/ufEnK54qzo85n0mzkP4ol/SqLwF7tx5Dz9KXQcny2kiiljSX3TJ3pj8MLbRqxwe9Jt9t8F5Q2GibcPjR1NcsY7eKSSXe8i7tq84rEzaRn1pq1tuPiQLkA+R5xU+v39i1pbCCIO5bLg5GARROxtpUvlhd0LfvDhkGTt7D61Z1SzmvoLe4iWMFIt/hbfeye30qmc0tdCLwtFLpG806HUQ0u2H2MZJxTlquqacNJuWiu04QjCuMnNB9LtkF2GNvG7QgL7K8HPnRPUvu4t5DDaJ425eGGOc0XWti9PehH6d0mBJGbT9QubTfyUDjH5Gr3Vtnqq6VMYNYMyBTlCoyR9KvXWmx38xmltkj93AU+pxVfWenobvS2XTSY58cMGPrigeSdeRixVvwZf01Y3EFwI70zW1rLKSWVsEr861XRV0VYjFYgynnkkn+NK11YDTtGS4zLdbmMRYt7hHfNW+jnLyF2lBATaAPKoMzp7qWW4pU/i0c3/AFroWly3NmkREm4h0VfOl+66psnJeKwBzz7WBXd10XZalrtzNPPMLiWUsFHbFX2+zYbeLqYAD0Hauj40Puuzqz0upA9t1c/aG0iT0JbP6VxedYasJ1hQwKjLziMk/rUv9kLC2Dr+2cOrY2tjiprfpvRZJVN3qodgOMHAprxYkvAtZMrfkBXnUmqC3/d37pj/ACoBWh9DalMmg6cLstPNdyOys/cAMATQWTp7pw5j+9xvt/zMaZF04Wr6FBZgBLVGBH+kof54qfLw1pLQ6OTfb2M4fcCSMHHIz2qoLkqZA29Tv2qrY5+IxXp1ItBGGwSQMn9KiiijjUsEhXb7vhqRzU+hhHM97FcAxobhfwlW2snz8jQHXtUl/aEiTtGYo1G8REE7j/3poTupzjHNKEGlHqLVLqeZgLZJDubH8Aa01Clqhub+ElU3BnAXCYAxWkW/AQsNv7tQfgTSb1FrFnZE6boEQRmIjkuN3vjPbHmPnTiwIKuQc8Djiirejvss39zbppKeLLEhVm5kcADI255x5kHuO1KMuqWziUQ3kMkjbmZYm3EZ+TnGNv8AGmSWWOO6txLwjyKoyc5JYACperUzeSbFx7OcDjnJq3FX+NEeSfzZTtXllsLYDcSieweGAz2Hu9vqKqajIxjV4dzeKSA6nI2/E5OCeOx/D270NYXrMHtb1lYDaBIgkXH15/Iir1vJc3iFrzwmnTgyRoV3fmSf401voBT2PWhps0i1U9/CWq1y5hmuOcDGRkZolEgihiQe6iBR9BQ/ULcz3BQNtLpjNDXg1CrJLJPJt3Ftze6vmKQ+pLm7/tNNDZT3EMaQJxGxA7nyFa3rmzRtEMFscSTMFLDuR86x3qS1MmsEZX2oVwWPoWB8j60CWn2FT2j7a6lfXGuWt5LqLGY8MwbHO4D9Km6p1S/j1+f7hfy7I1laNlc43AjilkZ+8wle3iMv/uANdQM4sLeY8sLkqxPmOQa9BpeSVMZNB6z1XR9T8V5zNaw7GaM/jDHnJ+HervV/WF9rF3cvY3DxxQSRhQh97nJP8azsyN95lUEgbcY+Gavaa5jsUYHuxpc+NGtd7GSXqDVFurdBfy+GoKLg47e0M+tWbTqfWYVkjivWO4ZUkeWc/rSlLKVgfnLIwcVbimJdVHYjg/MUpyg1T9hEa9foBBLcM1pPKWK4/wCIe4PwrStJ1jTbkwwafEqOIlMhUdj51ik87P4qk+0BuH/qFOn2bTRtdudzl3jLMD2pWeVwY3DT56NEPUOhwykM6feUfAAHOaF3X2iwLdtbCMg9vlWX6xe7NUnlibbLBck59ear6rIZL57sOSZgMn0NNjDpeRdZex+1WTQreWG/uUdkmkDAHs3rRuJOg7/wbgLbo54K9vPzFZAt/NcbEuJC6xD2A34c1ftZoovEbaN2fKueD8fJyzdmjax030tLdeJZPgMwU+GeCSe1MjSL+1I4xnKoxxjgYIGM/Ws36YnlvL63itkcqsglkAHYLySafNOkEmoEMp3CBWOfIsc49ahzzxeivDW1sJXjZlhXj2eTkV8QOIFUsrHJ5XOO/wAarzSj9oB3Vikf4QM5qz4vjyKUyF7nipxpzqE33bTrqXzSM4+Z4FAtQlk0np62063VvvV1y2Bzzzijdyhu4EiAXDSruyfIHNStag6k1xK6syRhUXyX1NcaZ4vTTCaMziXxAQ54G3jn+VOd1iMRcKMkAcc13rMEk9tLHbyPG7KQGAyF+NTPZyTy22ceGhy5ZgOwrW9mFWezF9Lp6Ov93ewS9u+1w38qv9Qp4l1L/wCkc/nV23ty+o253r7JyFUfA/nUeqw7zI4GSxxVXx98CfLrmUJ9H8PR7e5hj/ebMuAPI1U0S3L3qRMPfp0tQBEFI4C4wfQcV09nbx3KXSxruIwSKo0J2SooK7f40OnGLqDzOStEh7LkD4YqCZUW5hcr7KbnP0Fc10cgZqUMc15JLMuY7KPfg9s4/wB6zC80e61S4E0ER2lfakGAAc5C5yPI/wAK06/WWfRLgY2XF4WIGew7gUKgtns9PhjdQN/tkA4x3/ligda7C1taMHibLP6o6P8Ayq7LGILIpgY++HH55odbH97MPMxZ/I/71aurgMIIg3JuWJHwAr0H4JV5ArNi7f4/1ojCu2wA9M/rQucYum+tFFOLSIHzXmlSEzl/akdf88VSQSf+Gt5D5cVW34uIs/5DX1Xxb7fRsj86B+TUfJ02X2PJwRj5imn7MW26hIpHKxEfxpVuGDXMbg+Ypl+z99uvTKPOM0rN/rY3D+6AOrvnU9T/AOaa7nYyaeh9AKr6sQdV1LB7s1bX0z0H05edO2E11p3iSSwI7kzScsRyfexVE1qUJa3TMPi4davQHMrit4j+z3pNAMaHbk/6i5/nUydDdKxnK6DZZ+KZ/WudbRynRm32fXMNmuoyTOviEJGiZ9ojkk/Lt+VO+h3EV0Z7iNgwBC7yPaB9CfOruodKdOW1lNPDotjHKPddYQCD86jtIoLLTo0gjWMH2jgdya8/5Md8tluGuuOiO0jabUJnZpBEoIxnAJ+dW1CRxFIiSuNitnJoVO22KWTaVKc4MmN3r596H3mrXDSWdtYN4KyHJdlHsj/tUyQ99DTAyQiEOQR8Rjyrt2xK+1BjHvBv5UsXmu2Rvo7UK0kUYwZdxG5iO9GI7qOa2DRHdg7Rg1jlo5HyW6jWTE0ZdCcbx+H50u6h1hdnf+ybTxEXIV2TlsZzjNEbqaaN8FCVb8Spux9O/wBaRepbm5t9M042ly0Ekt1MGbHkAvr86LHHN6MuuK2PfQWsa7qGqp+1bVYoWiZlduGz6Yp4miUoSU3BZS2B58Vjv2R3l5cdWTRXF484itnYk+pIFbXGAVdfMc4+f/arojjOiS75VsrxOWUs3BbnHp8KuMN0HHkKFvK/3hY2Az8KLQj2QPLFGAR43GMjse/0qheXae2IvfCkFmPsjtRSUCKB3z2pdJ2wsx53MTQUwpRy1z41wkYJ8KJfexjeTya71AK6JGqe4q+fwofFvEpZnyvP0q214kcJlcMys4A2jPYV0NfZtp66Pztb/wCNA/zZX8x/tVON9+rnBJAc4FTRSfv0f4qR/wBfWqk5+7XcpUe0c7T8zVdvomnyc3X+Jb5kZoo4JjjjUe1tAA9TjtU3R/Tp6j1ExyyywWsQLS3ATIU+S5PAJ5/LtWy6F0/pukbBpsEvjMP8RIF8Rz8C+OPgAKWrUh8WzJdB6R1rXNTto4bG6giYEPcyW7eHGMdz2/hTRN9j/UPspb32ny5PJLOmB69jmtds9Tlt/Y1HBRfZMu0qV+Dr5fpV6eYQr4ivEYm9pXMgHFLq35DmV4MSvfsc6kTw3t7nT52Xum9kP0JH9K56Y6R6h0rqB/v+kzw7oTtbKsjcn8QOPoea1DqPrWOzk+6aUqTXJI3yvnw48jyxyx+ApXlvdSvblEv7+7SUNuXwXhiIGO+xs/xKn4UnLlTXEbjxtPkKi/ZVr95dzz3c9naRTOe7eIwBPfjj+NbBpUA07TLWyUmXwIlj3dgcDGaXbPV9RgIhklt7mQcBbkNayN9G4b5g4rjUet47B1hudLuorjGTG2OR5EEZB8/OlvNb6Qf8MpjeZmxnYK7STIO7jFIf9q9RutkiWMtsgy2JE8MY9XkcYUfAAk1Wl1nU9WdFtr+Twywy9lDsjUenjS8fkM1ThnJXdCMjiekh9v4UvYPu7S+GpYbn25IFen6c9gMLlnUYOzGOPLFIVzddTadJI8Est1b983CrIWPn+8j4x8SBXFr9oqSW0kOsfebJ4xlGhmZFb4ZBwD86beFWLnK5HC40SGddpmc4OVyAQPp50MudAs7bMlxc2wDgqokHh44zxzS5dfaO1tE7m40yVW5j2SO0gH+odmPxB/Wk3W+qLrUnWXwlTGcXF4QCfkPL5Afn3oX8fG0F/NaZpemab0/HAyXF5aXMknJLzJx6AHPFW30q+yraVHZtaqMJFBMnn35J7/HNYiuq3qZMOqW8jZ9xgQKni1+7iIe5tQ6Hu8RyPzFL/qw/sP8AsV6NguxrNpDIZNAutgUjejKxA+SkmlbUdRs/2FIIoVuNQWdtsbRHeik/LHoT8qH2n2mavb6cbHTZWlX8Mkg3PGPQE84+hx5UKsn/AGzqy/2g1WXTbWXLS3Xh9z6bm8z6/CijBM96BrNVLWwx9iUMv9qdR8VGDi2BIIxwWrbrfPibgDuxgjHlSh0b0/0ppgEmiS6hqUmMGQzlwfgduF+hpy+9zISIraGIKOzygE/lWvRi2QzWszXG5YSwx3q7bxSLEu5WBxyDXP7R2Z+8R7Y19+RWDBfnjtV1ZFkUPGysp5DKcg12jtsFamJ2jKLGxT4Cg08E/honhsufNhgU3A5NC9cv4LaBo8g3BUkcZ2D1b0FBa122FNfSANtp8oYvJIoUeQ53VBqUMRhSNryC2VW9ncwB8+Kz/qHqHU5bpo11RGtwePCUgv8AJRQKQXF97ckd1J6b2I/gM1Pz9D+ImrkWu4e8Fz8sHiub5wbsS7c7owcVVkll3/vckgYwfLFSgS3gRYo5JZFHKxoTgfSvRqk0RJGg/ZTBdAXkgiCWrsMTFNrOfQOTgAeeAa0YW8DnLJacnA3u/Pyc8A0v/Z9A1p0taQ3MkcEvL4LorAE553ZI+WKZo5CS3hXxLY7m7Rh+WKmdJsoUtIIWkkqeHDcxSuoysbHmRB6BvdcfChdxpdwbyR7SG7CA+wAm1R+YOOfKiFmPa8KRAwk4LRpgH4kLkfpVa80zUre1nma4PhqC5TcRv9B2peR9dBwuxS1DUHeV2edFONgmuJGTIzjA/ER8FwPiagT7u0il2ijUA5eXS2ER+O4nPn3zXoLHUVGYraO0kycrBIhk+ruSR+RqWCG9tp9zLetIFJZl1BWk5Pfkbfpip9j9Eps9UIAsp1ubB1/uhIs0R+QYhvpmvqiOKJjLpyafPF3Nwd24HP8AdlzwvHft5V8l02Wb99Ks0iv326bmQY9XRgv1xSp1QHE8VvcQ3IRFzA07gEoSOQrEkcg57n8q5Lk9GPrsLi2fULjKXsd5DncirtlRT6lY8J9WNFrS2VbtGnmtpQo3M1zuumHp7CAIo+lLlv1C9tZR2ttYySeGoBaWLgn1AO1R+Rr6nVfUERPhCUDHKiZAQPgBxXsxialI8y8idDdZfdyxNtJYiXJO22ne2kH/APByD9aqdVxQpp63l3Yz3FyjqFkSIBz/AMzAKOvr2PyoJ/a7VJWEd1byvz7s9osoHyIxVefqW3M0a3FjFHMMgFYZU2du6q3GfUUThpAqpbAWtSXL20Ei6WtlGgOZILcncT6eSfAHn4mgTFVYMUjV/NruTe35DtRrqnWIb+dI38JViX2WV5st81Y0GjkgXIRio9Y7X+ppLGEjTNIyqWsbjgeyU24riS3WMh1E1kT5qd0Z+oqb71E+Uku43A42zwY/iPOvkOFY/dpI0z5wTcfVW/lWHEDT39rDsWZRC7f3kTAZPxNHvs2n8LqtJ5hazssTFReSALnjkZHJ9KX7x3Dk+AhPnKsJG7+VaT9jHT13Pe/t6a1lNsEZLeRiuGbOGwMjtjvQ0ajQ0OpXoDTvcuncJB+6QfNj/KprVfALRm20/jnEs5Zj8yaMGNpSS4II8sR/zJqKQSDCDxvaPJXwzikjT5ZLBl3jjjifz+7v4ikf6h6VZtYzbf4WT92TlogQ6j5DuKoSwXQwcpIue7wFW/8Achrk3M8IUvEsxyAdw3fxGCPyrjjjV+pWtJ3hlM8AHbZB7TfIt/Sht2ZJ7VknmS0inQ+xMQ00hP4mPYfCprhr66vHnjhvIkyMKBvz8cH+VVJVdS//AOtn3E5MkkRmkf488CkW39jpS+gTY6DpEJHgI15KO8gBcD8sLRSQrbIEhZY18t1zHF/BQajkt2eItfW0u0c4ubsIuPiq9q5t57OKPNsmkbj3AO79aVoYYLqNuhu5m5B74FGehV2SXrKTnagz9W/pXq9Xp/LWpo8/4j3SG9XYEc1YySh5r1erxabPYSOl4GRwfUcV9urid7NkNxNtbCsBIeRkV6vVib2FpFRYYFYxiCLCnAJQZ/OrccMJmCeDHtI7ba9Xq41pFxNqSBkXaw4yGI/nUlyqXKsLmNZgFHv816vVm2ZpFOTQNKkQbrJDjyyf611/ZXR5QAbZhkY9mVh/OvV6mrLkX/TEPHHoo6r05ZWqB7eW7Tyx47Efxrmy6K0O5t4ZZ7eR5JEDOxmfk4+Br1epn82Rrti3jjfguSdE6Q+0R/eYVC8COc4/jmon6B00ruW+1JflMv8ANa9Xq6ct+zXjj0V5OhLAJ/j9RPPm8Z/+lDLzpOyiBxcXLAY4YR8//CvV6qJyV7FOJ9A9OnoDOsYu7xU3YAWQDGfpWkWGorpVhBZWen2SwrGud0ZJckcknPevV6i22DpBOG+WT3rG0+iH+tG7dIGYKbaLaFzgA9/zr1eokCy3bW8RciNTF8Y3IP6168DQhsytIFQsBIA3P5V6vV30cZrqmuX8l0x8YoA3CoSAPlV671aZbG2cxo+5eQ7OR+W6vV6vP2+bLqS4IqjVJGGVt7RePKEH9c1blv7qC1jkSRdzHn90n9K9XqaxR//Z" class="w-full h-20 md:h-24 lg:h-32 object-cover rounded-lg md:rounded-xl">
+                        </button>
+                        <button onclick="changeImg('https://images.unsplash.com/photo-1614676471928-2ed0ad1061a4?auto=format&fit=crop&q=80&w=800')" class="bg-white p-1.5 md:p-2 rounded-xl md:rounded-2xl soft-shadow hover:ring-2 ring-orange-500 transition-all">
+                            <img src="https://images.unsplash.com/photo-1614676471928-2ed0ad1061a4?auto=format&fit=crop&q=80&w=800" class="w-full h-20 md:h-24 lg:h-32 object-cover rounded-lg md:rounded-xl">
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Content -->
+                <div class="lg:w-[45%] flex flex-col justify-center space-y-8 md:space-y-10 lg:space-y-12">
+                    <div class="space-y-4 md:space-y-6">
+                        <div class="inline-flex gap-1.5 md:gap-2 items-center text-orange-600 font-black text-xs uppercase tracking-widest">
+                            <i data-lucide="zap" class="w-3 h-3 md:w-4 md:h-4 fill-current"></i> Flagship Series
+                        </div>
+                        <h2 class="text-3xl md:text-4xl lg:text-6xl font-black text-slate-950 leading-[0.9] tracking-tight">Elite Ninja <br>Series 01.</h2>
+                        <div class="flex items-center gap-4 md:gap-6">
+                            <div class="text-3xl md:text-4xl lg:text-5xl font-black text-slate-950">Rs. 499</div>
+                            <div class="text-slate-400 line-through text-lg md:text-xl">Rs. 2,199</div>
+                            <div class="bg-slate-950 text-white px-2 md:px-3 py-0.5 md:py-1 text-[8px] md:text-[10px] font-black uppercase tracking-widest rounded-full">77% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6 md:space-y-8">
+                        <p class="text-slate-500 text-base md:text-lg leading-relaxed font-medium text-balanced">
+                            High-density polar fleece construction with integrated variable neck gaiter. Reinforced stitching at high-friction points for infinite durability.
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-x-6 md:gap-x-8 lg:gap-x-12 gap-y-4 md:gap-y-6 border-y border-slate-200 py-6 md:py-8">
+                            <div class="flex items-center gap-2 md:gap-3">
+                                <i data-lucide="shield" class="w-4 h-4 md:w-5 md:h-5 text-orange-600"></i>
+                                <span class="text-xs font-bold uppercase text-slate-400">Windproof Tech</span>
+                            </div>
+                            <div class="flex items-center gap-2 md:gap-3">
+                                <i data-lucide="thermometer" class="w-4 h-4 md:w-5 md:h-5 text-orange-600"></i>
+                                <span class="text-xs font-bold uppercase text-slate-400">Thermal Capture</span>
+                            </div>
+                            <div class="flex items-center gap-2 md:gap-3">
+                                <i data-lucide="maximize" class="w-4 h-4 md:w-5 md:h-5 text-orange-600"></i>
+                                <span class="text-xs font-bold uppercase text-slate-400">4-Way Stretch</span>
+                            </div>
+                            <div class="flex items-center gap-2 md:gap-3">
+                                <i data-lucide="package" class="w-4 h-4 md:w-5 md:h-5 text-orange-600"></i>
+                                <span class="text-xs font-bold uppercase text-slate-400">Multi-Pocket</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4 md:gap-6 pt-2 md:pt-4">
+                           <button onclick="toggleModal()" 
+    class="flex-1 bg-slate-950 text-white py-4 md:py-5 rounded-xl md:rounded-2xl font-black uppercase tracking-[0.2em] text-xs hover:bg-orange-600 transition-all shadow-xl md:shadow-2xl shadow-slate-200 flex items-center justify-center gap-3">
+    Acquire Product
+</button>
+                            <a href="https://wa.me/9779827051694" class="flex-1 border-2 border-[#25D366] text-[#25D366] py-4 md:py-5 rounded-xl md:rounded-2xl font-black uppercase tracking-[0.2em] text-xs hover:bg-[#25D366] hover:text-white transition-all text-center flex items-center justify-center gap-2 md:gap-3">
+                                <i data-lucide="message-circle" class="w-4 h-4 md:w-5 md:h-5 fill-current"></i> Secure Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lab Testing Section -->
+    <section id="about" class="py-20 md:py-32 lg:py-40 bg-slate-950 text-white relative">
+        <div class="max-w-[1400px] mx-auto px-4 md:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-20 lg:gap-32 items-center">
+            <div class="space-y-8 md:space-y-10 lg:space-y-12">
+                <span class="text-orange-600 font-black text-[8px] md:text-[10px] uppercase tracking-[0.6em] md:tracking-[0.8em]">Laboratory Testing</span>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-black leading-none italic">FABRIC <br>MATHEMATICS.</h2>
+                <div class="space-y-6 md:space-y-8 lg:space-y-10">
+                    <div class="p-6 md:p-8 bg-white/5 border border-white/10 rounded-[1.5rem] md:rounded-[2rem] hover:bg-white/10 transition-all">
+                        <div class="flex gap-4 md:gap-6 mb-3 md:mb-4">
+                            <i data-lucide="cpu" class="w-8 h-8 md:w-10 md:h-10 text-orange-600"></i>
+                            <h4 class="text-xl md:text-2xl font-bold uppercase">Smart Insulate</h4>
+                        </div>
+                        <p class="text-slate-400 text-sm md:text-base leading-relaxed font-medium">Polar fleece fibers engineered to react to core body temperature, contracting to trap heat or expanding to release moisture.</p>
+                    </div>
+                    <div class="p-6 md:p-8 bg-white/5 border border-white/10 rounded-[1.5rem] md:rounded-[2rem] hover:bg-white/10 transition-all">
+                        <div class="flex gap-4 md:gap-6 mb-3 md:mb-4">
+                            <i data-lucide="scan" class="w-8 h-8 md:w-10 md:h-10 text-orange-600"></i>
+                            <h4 class="text-xl md:text-2xl font-bold uppercase">Anatomical Fit</h4>
+                        </div>
+                        <p class="text-slate-400 text-sm md:text-base leading-relaxed font-medium">Pattern cut based on 3D kinetic mapping to ensure the built-in mask aligns perfectly with facial structures without restricting airflow.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative group">
+                <div class="absolute -inset-2 md:-inset-4 border border-orange-600/30 rounded-[2rem] md:rounded-[3rem] lg:rounded-[4rem] group-hover:inset-0 transition-all duration-700"></div>
+                <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&q=80&w=800" class="w-full rounded-[2rem] md:rounded-[3rem] lg:rounded-[4rem] grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-1000">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 bg-orange-600 rounded-full flex items-center justify-center animate-pulse">
+                    <i data-lucide="play" class="w-6 h-6 md:w-7 md:h-7 lg:w-8 lg:h-8 fill-current"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support / Partnership -->
+    <section id="contact" class="py-20 md:py-32 lg:py-40 bg-white">
+        <div class="max-w-[1400px] mx-auto px-4 md:px-6 lg:px-8">
+            <div class="bg-slate-50 rounded-[2rem] md:rounded-[3rem] lg:rounded-[4rem] overflow-hidden flex flex-col lg:flex-row border border-slate-100">
+                <div class="p-8 md:p-12 lg:p-16 xl:p-20 lg:w-3/5 space-y-8 md:space-y-10">
+                    <span class="text-orange-600 font-black text-[8px] md:text-[10px] uppercase tracking-[0.4em] md:tracking-[0.5em]">Global Operations</span>
+                    <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-slate-950 tracking-tighter">PARTNER <br>WITH US.</h2>
+                    <p class="text-slate-500 text-base md:text-lg font-medium leading-relaxed max-w-md">We offer exclusive B2B wholesale rates for retailers, tactical gear shops, and brand affiliates worldwide.</p>
+                    
+                    <div class="flex flex-col sm:flex-row flex-wrap gap-6 md:gap-8">
+                        <div class="space-y-1">
+                            <span class="text-[8px] md:text-[10px] font-black uppercase text-slate-400 tracking-widest">Support Line</span>
+                            <p class="text-base md:text-lg font-bold">+977 98XXXXXXX</p>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-[8px] md:text-[10px] font-black uppercase text-slate-400 tracking-widest">Operations</span>
+                            <p class="text-base md:text-lg font-bold">ops@urbanshield.com</p>
+                        </div>
+                    </div>
+                    
+                    <button onclick="window.location.href='https://wa.me/9779827051694'" class="bg-[#25D366] text-white px-8 md:px-10 py-4 md:py-5 rounded-xl md:rounded-2xl font-black uppercase tracking-[0.2em] text-xs shadow-xl md:shadow-2xl shadow-green-200 flex items-center gap-3 md:gap-4 max-w-fit">
+                        <i data-lucide="message-circle" class="w-5 h-5 md:w-6 md:h-6 fill-current"></i> Access Wholesale Portal
+                    </button>
+                </div>
+                
+                <div class="bg-slate-950 p-8 md:p-12 lg:p-16 xl:p-20 lg:w-2/5 text-white">
+                    <h4 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 uppercase tracking-tight">Direct Transmission</h4>
+                    <form class="space-y-4 md:space-y-6" onsubmit="event.preventDefault();">
+                        <div class="space-y-1">
+                            <label class="text-[8px] md:text-[10px] font-black uppercase text-slate-500 ml-1 tracking-widest">Identifier</label>
+                            <input type="text" class="w-full bg-white/5 border border-white/10 rounded-lg md:rounded-xl py-3 md:py-4 px-4 md:px-5 focus:border-orange-500 transition-all outline-none" placeholder="Full Name">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[8px] md:text-[10px] font-black uppercase text-slate-500 ml-1 tracking-widest">Channel</label>
+                            <select class="w-full bg-white/5 border border-white/10 rounded-lg md:rounded-xl py-3 md:py-4 px-4 md:px-5 focus:border-orange-500 transition-all outline-none font-medium appearance-none">
+                                <option class="bg-slate-950">Wholesale Inquiry</option>
+                                <option class="bg-slate-950">Affiliate Request</option>
+                                <option class="bg-slate-950">Technical Support</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[8px] md:text-[10px] font-black uppercase text-slate-500 ml-1 tracking-widest">Transmission Body</label>
+                            <textarea class="w-full bg-white/5 border border-white/10 rounded-lg md:rounded-xl py-3 md:py-4 px-4 md:px-5 focus:border-orange-500 transition-all outline-none h-24 md:h-32" placeholder="Input message..."></textarea>
+                        </div>
+                        <button class="w-full bg-orange-600 text-white py-4 md:py-5 rounded-lg md:rounded-xl font-black uppercase tracking-[0.3em] text-[8px] md:text-[10px] hover:bg-orange-700 transition-all">
+                            Send Transmission
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Refined Professional Footer -->
+    <footer class="bg-slate-950 text-white pt-16 md:pt-24 lg:pt-32 pb-8 md:pb-12 relative overflow-hidden blueprint-bg">
+        <!-- Top Visual Accent -->
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-orange-600 to-transparent"></div>
+        
+        <div class="max-w-[1400px] mx-auto px-4 md:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-16 lg:gap-24 mb-16 md:mb-20 lg:mb-24">
+                
+                <!-- Brand Presence -->
+                <div class="lg:col-span-4 space-y-8 md:space-y-10">
+                    <div class="text-3xl md:text-4xl font-black tracking-tighter text-white uppercase italic">
+                        Urban<span class="text-orange-600">Shield</span>
+                    </div>
+                    <p class="text-slate-400 text-sm md:text-base font-medium leading-relaxed max-w-sm italic">
+                        The definitive standard in urban mobility apparel. Engineered for those who operate where the world is most demanding.
+                    </p>
+                    
+                    <div class="flex items-center gap-4 md:gap-6">
+                        <a href="#" class="w-10 h-10 md:w-12 md:h-12 rounded-lg md:rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-orange-600 hover:border-orange-600 transition-all duration-300 group">
+                            <i data-lucide="instagram" class="w-4 h-4 md:w-5 md:h-5 text-slate-400 group-hover:text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 md:w-12 md:h-12 rounded-lg md:rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-orange-600 hover:border-orange-600 transition-all duration-300 group">
+                            <i data-lucide="twitter" class="w-4 h-4 md:w-5 md:h-5 text-slate-400 group-hover:text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 md:w-12 md:h-12 rounded-lg md:rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-orange-600 hover:border-orange-600 transition-all duration-300 group">
+                            <i data-lucide="facebook" class="w-4 h-4 md:w-5 md:h-5 text-slate-400 group-hover:text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 md:w-12 md:h-12 rounded-lg md:rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-orange-600 hover:border-orange-600 transition-all duration-300 group">
+                            <i data-lucide="youtube" class="w-4 h-4 md:w-5 md:h-5 text-slate-400 group-hover:text-white"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation Columns -->
+                <div class="lg:col-span-2 space-y-6 md:space-y-8">
+                    <h5 class="text-[8px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-orange-500">Navigation</h5>
+                    <ul class="space-y-4 md:space-y-5 text-[10px] md:text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                        <li><a href="#collection" class="hover:text-white transition-colors flex items-center gap-2 group"><span class="w-0 group-hover:w-2 md:w-3 h-px bg-orange-600 transition-all"></span>The Catalog</a></li>
+                        <li><a href="#featured" class="hover:text-white transition-colors flex items-center gap-2 group"><span class="w-0 group-hover:w-2 md:w-3 h-px bg-orange-600 transition-all"></span>New Drops</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors flex items-center gap-2 group"><span class="w-0 group-hover:w-2 md:w-3 h-px bg-orange-600 transition-all"></span>Core Tech</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2 group"><span class="w-0 group-hover:w-2 md:w-3 h-px bg-orange-600 transition-all"></span>Archives</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-2 space-y-6 md:space-y-8">
+                    <h5 class="text-[8px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-orange-500">Service</h5>
+                    <ul class="space-y-4 md:space-y-5 text-[10px] md:text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2 group"><span class="w-0 group-hover:w-2 md:w-3 h-px bg-orange-600 transition-all"></span>Track Transmission</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2 group"><span class="w-0 group-hover:w-2 md:w-3 h-px bg-orange-600 transition-all"></span>Operative Login</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2 group"><span class="w-0 group-hover:w-2 md:w-3 h-px bg-orange-600 transition-all"></span>System Terms</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2 group"><span class="w-0 group-hover:w-2 md:w-3 h-px bg-orange-600 transition-all"></span>Data Security</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter / CTA -->
+                <div class="lg:col-span-4 space-y-8 md:space-y-10">
+                    <div class="p-6 md:p-8 lg:p-10 bg-white/5 border border-white/10 rounded-[1.5rem] md:rounded-[2rem] lg:rounded-[2.5rem] relative overflow-hidden group">
+                        <div class="absolute -top-6 -right-6 md:-top-10 md:-right-10 w-20 h-20 md:w-32 md:h-32 bg-orange-600/10 rounded-full blur-2xl md:blur-3xl transition-all group-hover:bg-orange-600/20"></div>
+                        
+                        <h5 class="text-[8px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-white mb-3 md:mb-4">Transmission Intel</h5>
+                        <p class="text-[10px] md:text-[11px] text-slate-500 mb-6 md:mb-8 font-bold uppercase tracking-widest leading-relaxed">
+                            Subscribe for restricted access to experimental prototype drops and operational updates.
+                        </p>
+                        
+                        <div class="relative flex items-center">
+                            <input type="email" placeholder="ENTER IDENTIFIER (EMAIL)" class="w-full bg-slate-900 rounded-lg md:rounded-xl py-3 md:py-4 px-4 md:px-6 text-[8px] md:text-[10px] font-bold tracking-widest border border-white/5 focus:border-orange-600 outline-none transition-all placeholder:text-slate-700">
+                            <button class="absolute right-2 bg-orange-600 text-white p-2 md:p-2.5 rounded-md md:rounded-lg hover:bg-orange-700 transition-all shadow-lg shadow-orange-900/20">
+                                <i data-lucide="arrow-right" class="w-3 h-3 md:w-4 md:h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 md:gap-4 px-4 md:px-6">
+                        <span class="text-[6px] md:text-[8px] font-black uppercase tracking-[0.4em] md:tracking-[0.5em] text-slate-600">Secure Protocol:</span>
+                        <div class="flex gap-3 md:gap-4 opacity-30 grayscale hover:grayscale-0 hover:opacity-100 transition-all">
+                            <i data-lucide="shield" class="w-3 h-3 md:w-4 md:h-4"></i>
+                            <i data-lucide="lock" class="w-3 h-3 md:w-4 md:h-4"></i>
+                            <i data-lucide="fingerprint" class="w-3 h-3 md:w-4 md:h-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Line -->
+            <div class="pt-8 md:pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-8">
+                <div class="flex items-center gap-3 md:gap-4">
+                    <div class="flex items-center gap-2 px-2 md:px-3 py-0.5 md:py-1 rounded-full bg-green-500/10 border border-green-500/20">
+                        <span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
+                        <span class="text-[6px] md:text-[8px] font-black text-green-500 uppercase tracking-widest">Systems Online</span>
+                    </div>
+                    <p class="text-[8px] md:text-[10px] font-bold text-slate-600 uppercase tracking-[0.3em] md:tracking-[0.4em]">© 2026 Urban Shield Gear Co.</p>
+                </div>
+                
+                <div class="flex gap-6 md:gap-8 text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] text-slate-600">
+                    <a href="#" class="hover:text-orange-500 transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-orange-500 transition-colors">Legal</a>
+                    <a href="#" class="hover:text-orange-500 transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Order Bar -->
+<div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white p-4 border-t border-slate-200 z-[500] flex items-center justify-between gap-4 shadow-2xl">
+    <div>
+        <p class="text-[8px] text-slate-400 font-bold uppercase tracking-widest leading-none mb-1">
+            Secure Order
+        </p>
+        <p class="text-xl font-black leading-none text-slate-950">Rs. 499</p>
+    </div>
+    <button onclick="toggleModal()" 
+            class="flex-1 bg-orange-600 text-white h-12 rounded-xl font-black text-sm active:scale-95 transition-all shadow-lg shadow-orange-600/20">
+        Order Now
+    </button>
+</div>
+
+   <!-- Order Contact Modal -->
+<div id="orderModal" class="fixed inset-0 z-[1000] hidden flex items-center justify-center p-3 sm:p-4">
+    <div onclick="toggleModal()" class="absolute inset-0 bg-black/95 backdrop-blur-md"></div>
+    
+    <div id="modalContent" class="relative bg-white w-full max-w-xs sm:max-w-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6 overflow-hidden border-orange-500/20 shadow-2xl opacity-0 scale-95 transition-all duration-300">
+        <button onclick="toggleModal()" class="absolute top-3 right-3 text-slate-400 hover:text-slate-950 transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        
+        <div class="text-center mb-4">
+            <h3 class="text-lg sm:text-xl font-black text-slate-950">Secure Order</h3>
+            <p class="text-xs text-slate-500 font-medium">Elite Ninja Series 01</p>
+        </div>
+        
+        <!-- Action Buttons Container -->
+        <div class="space-y-2.5 sm:space-y-3 mb-4">
+            <!-- WhatsApp Button -->
+            <a href="https://wa.me/9779827051694?text=Hello!%20I%20want%20to%20order%20Elite%20Ninja%20Series%2001%20for%20Rs.%20499" 
+               target="_blank"
+               class="group flex items-center gap-3 bg-[#25D366] text-white p-3 rounded-xl hover:shadow-lg hover:shadow-[#25D366]/20 transition-all duration-200 active:scale-[0.98]">
+                <div class="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center">
+                    <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.012-.57-.012-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                    </svg>
+                </div>
+                <div class="flex-1 text-left">
+                    <p class="text-sm font-bold">Chat on WhatsApp</p>
+                    <p class="text-[10px] opacity-90">Instant order confirmation</p>
+                </div>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 opacity-80"></i>
+            </a>
+            
+            <!-- Call Button -->
+            <a href="tel:+9779827051694" 
+               class="group flex items-center gap-3 bg-slate-900 text-white p-3 rounded-xl hover:shadow-lg hover:shadow-slate-900/20 transition-all duration-200 active:scale-[0.98]">
+                <div class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center">
+                    <i data-lucide="phone" class="w-4.5 h-4.5"></i>
+                </div>
+                <div class="flex-1 text-left">
+                    <p class="text-sm font-bold">Call Now</p>
+                    <p class="text-[10px] opacity-90">Direct order placement</p>
+                </div>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 opacity-80"></i>
+            </a>
+            
+            <!-- Email Button -->
+            <a href="mailto:ops@urbanshield.com?subject=Order%20Enquiry:%20Elite%20Ninja%20Series%2001&body=Hello,%20I%20would%20like%20to%20order%20Elite%20Ninja%20Series%2001.%0A%0AName:%0APhone:%0AAddress:%0AColor%20Preference:%0AQuantity:%0A%0AThank%20you!" 
+               class="group flex items-center gap-3 bg-orange-600 text-white p-3 rounded-xl hover:shadow-lg hover:shadow-orange-600/20 transition-all duration-200 active:scale-[0.98]">
+                <div class="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center">
+                    <i data-lucide="mail" class="w-4.5 h-4.5"></i>
+                </div>
+                <div class="flex-1 text-left">
+                    <p class="text-sm font-bold">Email Us</p>
+                    <p class="text-[10px] opacity-90">For detailed enquiries</p>
+                </div>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 opacity-80"></i>
+            </a>
+        </div>
+        
+        <!-- Product Info -->
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 mb-4">
+            <div class="flex items-center justify-between mb-2">
+                <div>
+                    <p class="text-xs text-slate-500 font-medium mb-0.5">Product Details</p>
+                    <p class="text-sm font-black text-slate-950">Elite Ninja Series 01</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-lg font-black text-orange-600">Rs. 499</p>
+                    <p class="text-xs text-slate-400 line-through">Rs. 2,199</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-2 text-xs text-slate-600">
+                <div class="flex items-center gap-1.5">
+                    <i data-lucide="truck" class="w-3 h-3 text-green-600"></i>
+                    <span class="font-medium">Free Delivery</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <i data-lucide="shield" class="w-3 h-3 text-blue-600"></i>
+                    <span class="font-medium">6-Month Warranty</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <i data-lucide="clock" class="w-3 h-3 text-purple-600"></i>
+                    <span class="font-medium">Next-Day Dispatch</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <i data-lucide="credit-card" class="w-3 h-3 text-orange-600"></i>
+                    <span class="font-medium">COD Available</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Alternative Form Button -->
+        <button onclick="toggleFormModal()" 
+                class="w-full border border-slate-200 text-slate-600 font-medium py-2.5 rounded-xl text-sm hover:border-orange-500 hover:text-orange-600 transition-all">
+            Prefer Online Form
+        </button>
+    </div>
+</div>
+
+<!-- Traditional Form Modal (Hidden by default) -->
+<div id="formModal" class="fixed inset-0 z-[1000] hidden flex items-center justify-center p-3 sm:p-4">
+    <div onclick="toggleFormModal()" class="absolute inset-0 bg-black/95 backdrop-blur-md"></div>
+    
+    <div id="formModalContent" class="relative bg-white w-full max-w-xs sm:max-w-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6 overflow-hidden shadow-2xl opacity-0 scale-95 transition-all duration-300">
+        <button onclick="toggleFormModal()" class="absolute top-3 right-3 text-slate-400 hover:text-slate-950 transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        
+        <div class="text-center mb-4">
+            <h3 class="text-lg sm:text-xl font-black text-slate-950">Order Form</h3>
+            <p class="text-xs text-slate-500 font-medium">Fill details for COD delivery</p>
+        </div>
+        
+        <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="space-y-2.5">
+            <input required name="name" type="text" placeholder="Your Name" 
+                   class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 outline-none transition-all">
+            
+            <input required name="phone" type="tel" placeholder="Phone Number" 
+                   class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 outline-none transition-all">
+            
+            <input required name="address" type="text" placeholder="Full Address" 
+                   class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 outline-none transition-all">
+            
+            <select name="color" 
+                    class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 outline-none transition-all">
+                <option value="">Select Color</option>
+                <option value="Stealth Black">Stealth Black</option>
+                <option value="Urban Grey">Urban Grey</option>
+                <option value="Night Camo">Night Camo</option>
+            </select>
+            
+            <button type="submit" 
+                    class="w-full bg-orange-600 text-white font-bold py-2.5 rounded-lg text-sm hover:bg-orange-700 transition-all active:scale-[0.98]">
+                Submit Order - Rs. 499
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div id="successBox" class="fixed inset-0 z-[1100] hidden flex items-center justify-center p-3 sm:p-4">
+    <div class="absolute inset-0 bg-black/95 backdrop-blur-md"></div>
+    
+    <div class="relative bg-white max-w-xs sm:max-w-sm w-full rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-center border-orange-500/20 shadow-2xl">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+            <i data-lucide="check" class="w-6 h-6 sm:w-7 sm:h-7 text-white"></i>
+        </div>
+        
+        <h3 class="text-lg sm:text-xl font-black text-slate-950 mb-2">Order Confirmed!</h3>
+        
+        <p class="text-sm text-slate-600 mb-4 font-medium">
+            Your order has been received. We'll contact you shortly.
+        </p>
+        
+        <button onclick="document.getElementById('successBox').classList.add('hidden')" 
+                class="w-full bg-slate-900 text-white py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 transition-all">
+            Close
+        </button>
+    </div>
+</div>
+
+<!-- Mobile Order Bar -->
+<div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white p-3 border-t border-slate-200 z-[500] flex items-center justify-between gap-3 shadow-lg">
+    <div>
+        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest leading-none mb-0.5">
+            Secure Order
+        </p>
+        <p class="text-lg font-black leading-none text-slate-950">Rs. 499</p>
+    </div>
+    <button onclick="toggleModal()" 
+            class="flex-1 bg-orange-600 text-white h-10 rounded-xl font-black text-sm active:scale-95 transition-all shadow">
+        Order Now
+    </button>
+</div>
+
+<!-- Traditional Form Modal (Hidden by default) -->
+<div id="formModal" class="fixed inset-0 z-[1000] hidden flex items-center justify-center p-2 sm:p-4">
+    <div onclick="toggleFormModal()" class="absolute inset-0 bg-black/95 backdrop-blur-md"></div>
+    
+    <div id="formModalContent" class="relative bg-white w-full max-w-sm sm:max-w-md md:max-w-lg rounded-2xl sm:rounded-3xl md:rounded-[40px] p-4 sm:p-6 md:p-8 overflow-hidden shadow-2xl opacity-0 scale-95 transition-all duration-300">
+        <button onclick="toggleFormModal()" class="absolute top-4 sm:top-6 right-4 sm:right-6 text-slate-400 hover:text-slate-950 transition-colors">
+            <i data-lucide="x" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        </button>
+        
+        <div class="text-center mb-4 sm:mb-6 md:mb-8">
+            <h3 class="text-xl sm:text-2xl font-black text-slate-950 mb-1 sm:mb-2">Order Form</h3>
+            <p class="text-slate-500 text-xs sm:text-sm font-medium">Fill details for COD delivery</p>
+        </div>
+        
+        <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="space-y-3 sm:space-y-4">
+            <input required name="name" type="text" placeholder="Your Name" 
+                   class="w-full bg-slate-50 border border-slate-200 rounded-lg sm:rounded-xl p-3 sm:p-4 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 outline-none transition-all text-sm">
+            
+            <input required name="phone" type="tel" placeholder="Phone Number" 
+                   class="w-full bg-slate-50 border border-slate-200 rounded-lg sm:rounded-xl p-3 sm:p-4 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 outline-none transition-all text-sm">
+            
+            <input required name="address" type="text" placeholder="Full Address" 
+                   class="w-full bg-slate-50 border border-slate-200 rounded-lg sm:rounded-xl p-3 sm:p-4 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 outline-none transition-all text-sm">
+            
+            <select name="color" 
+                    class="w-full bg-slate-50 border border-slate-200 rounded-lg sm:rounded-xl p-3 sm:p-4 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 outline-none transition-all text-sm">
+                <option value="">Select Color</option>
+                <option value="Stealth Black">Stealth Black</option>
+                <option value="Urban Grey">Urban Grey</option>
+                <option value="Night Camo">Night Camo</option>
+            </select>
+            
+            <button type="submit" 
+                    class="w-full bg-orange-600 text-white font-bold py-3 sm:py-4 rounded-lg sm:rounded-xl text-base sm:text-lg hover:bg-orange-700 transition-all">
+                Submit Order - Rs. 499
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div id="successBox" class="fixed inset-0 z-[1100] hidden flex items-center justify-center p-2 sm:p-4">
+    <div class="absolute inset-0 bg-black/95 backdrop-blur-md"></div>
+    
+    <div class="relative bg-white max-w-xs sm:max-w-sm w-full rounded-2xl sm:rounded-3xl md:rounded-[40px] p-6 sm:p-8 md:p-12 text-center border-orange-500/30 shadow-2xl">
+        <div class="w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
+            <i data-lucide="check" class="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 text-white"></i>
+        </div>
+        
+        <h3 class="text-xl sm:text-2xl md:text-3xl font-black text-slate-950 mb-3 sm:mb-4">Order Confirmed!</h3>
+        
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 sm:mb-8 font-medium">
+            Your order has been received. We'll contact you shortly for delivery confirmation.
+        </p>
+        
+        <button onclick="document.getElementById('successBox').classList.add('hidden')" 
+                class="w-full bg-slate-950 text-white py-3 sm:py-4 rounded-lg sm:rounded-xl font-bold hover:bg-slate-900 transition-all">
+            Close
+        </button>
+    </div>
+</div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Logic
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                nav.classList.add('glass-nav', 'shadow-2xl', 'py-4');
+                nav.classList.remove('md:py-8', 'py-8');
+            } else {
+                nav.classList.remove('glass-nav', 'shadow-2xl', 'py-4');
+                nav.classList.add('md:py-8', 'py-4');
+            }
+        });
+
+        // Hero Carousel Logic
+        let currentHeroIndex = 0;
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        const heroDots = document.querySelectorAll('.hero-dot');
+        const totalHeroSlides = heroSlides.length;
+
+        function updateHeroCarousel() {
+            heroSlides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                heroDots[index].classList.remove('bg-orange-600');
+                heroDots[index].classList.add('bg-white/20');
+                if (index === currentHeroIndex) {
+                    slide.classList.add('active');
+                    heroDots[index].classList.add('bg-orange-600');
+                    heroDots[index].classList.remove('bg-white/20');
+                }
+            });
+        }
+
+        function nextHeroSlide() {
+            currentHeroIndex = (currentHeroIndex + 1) % totalHeroSlides;
+            updateHeroCarousel();
+        }
+
+        function prevHeroSlide() {
+            currentHeroIndex = (currentHeroIndex - 1 + totalHeroSlides) % totalHeroSlides;
+            updateHeroCarousel();
+        }
+
+        // Auto-play
+        let heroInterval = setInterval(nextHeroSlide, 6000);
+
+        // Reset timer on manual interaction
+        function resetHeroTimer() {
+            clearInterval(heroInterval);
+            heroInterval = setInterval(nextHeroSlide, 6000);
+        }
+
+        // Image Change Logic for Performance section
+        function changeImg(src) {
+            document.getElementById('mainProdImg').src = src;
+        }
+
+        // Google Apps Script URL - Replace with your own
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyu3bEd1oJVKta8bCLGtq9G6jUUaKOHAr0zVOnU_DjJessn_su4_4GA_b87XnnXeTnNwA/exec";
+
+// Modal Functions
+function toggleModal() {
+    const modal = document.getElementById('orderModal');
+    const content = document.getElementById('modalContent');
+    
+    if (modal.classList.contains('hidden')) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => content.classList.add('modal-active'), 10);
+        lucide.createIcons();
+    } else {
+        content.classList.remove('modal-active');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }, 300);
+    }
+}
+
+function toggleFormModal() {
+    const modal = document.getElementById('formModal');
+    const content = document.getElementById('formModalContent');
+    const mainModal = document.getElementById('orderModal');
+    
+    // Close main modal if open
+    if (!mainModal.classList.contains('hidden')) {
+        toggleModal();
+    }
+    
+    if (modal.classList.contains('hidden')) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => content.classList.add('modal-active'), 10);
+        lucide.createIcons();
+    } else {
+        content.classList.remove('modal-active');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }, 300);
+    }
+}
+
+// Form Submission Handler (for form modal)
+async function handleOrderSubmit(e) {
+    e.preventDefault();
+    
+    const btn = e.target.querySelector('button[type="submit"]');
+    const originalText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="flex items-center justify-center gap-2"><i data-lucide="loader" class="w-4 h-4 sm:w-5 sm:h-5 animate-spin"></i>Processing...</span>';
+    lucide.createIcons();
+    
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData);
+    
+    // Add metadata
+    data.timestamp = new Date().toLocaleString('en-NP');
+    data.product = "Elite Ninja Series 01";
+    data.price = "499";
+    data.source = "Urban Shield - Form";
+    
+    try {
+        // Send to Google Sheets
+        await fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            cache: 'no-cache',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        
+        // Show success message
+        toggleFormModal();
+        e.target.reset();
+        document.getElementById('successBox').classList.remove('hidden');
+        
+    } catch (err) {
+        console.error('Submission error:', err);
+        alert('Form submission failed. Please use WhatsApp or Call option.');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+        lucide.createIcons();
+    }
+}
+    </script>
+</body>
+</html>
